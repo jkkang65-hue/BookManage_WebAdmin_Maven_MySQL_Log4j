@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+	
+<mapper namespace="MemberDAO">
+
+	<resultMap id="resultMember" type="MemberVO">
+		<result property="memberCode" column="member_code" />
+		<result property="memberName" column="member_name" />
+		<result property="memberEmail" column="member_email" />
+		<result property="memberTel" column="member_tel" />
+		<result property="memberLendingCount" column="member_lending_count" />
+		
+	</resultMap>
+	
+	<select id="selectAllMember" parameterType="hashmap" resultMap="resultMember">
+		SELECT SQL_CALC_FOUND_ROWS *
+		FROM member
+		LIMIT #{offset}, #{noOfRecords}
+	</select>
+
+	<select id="selectTotalRecords" resultType="int">
+		SELECT FOUND_ROWS();
+	</select>	
+	
+<!-- 	<select id="selectAllMemberName" resultMap="resultMember"> -->
+	<select id="selectAllMemberName" resultType="map">
+		SELECT member_code, member_name
+		FROM member
+		ORDER BY member_name
+		ASC
+	</select>
+	
+	<select id="selectMemberByMemberCode" parameterType="String" resultMap="resultMember">
+		SELECT * FROM member WHERE member_code = #{memberCode}
+	</select>	
+
+	<select id="selectAllStatisticsByMember" parameterType="hashmap" resultType="map">
+		SELECT SQL_CALC_FOUND_ROWS *
+		FROM statistics_by_member_view
+		LIMIT #{offset}, #{noOfRecords}
+	</select>
+
+	<select id="checkIsMemberCode" parameterType="String" resultType="int">
+		SELECT count(*)
+		FROM member
+		WHERE member_code = #{memberCode}
+	</select>
+
+	<update id="updateMemberLendingCountPlus" parameterType="String">	
+		UPDATE member SET
+			member_lending_count  = member_lending_count  + 1
+		WHERE member_code = #{memberCode}
+	</update>	
+
+	<insert id="insert" parameterType="MemberVO">
+        INSERT INTO member (member_code, member_name, member_email, member_tel, member_lending_count)
+        VALUES
+        (#{memberCode}, #{memberName}, #{memberEmail}, #{memberTel}, 0)
+    </insert>
+    	
+	<update id="update" parameterType="MemberVO">
+		UPDATE member SET
+			member_name = #{memberName},
+			member_email = #{memberEmail},
+			member_tel = #{memberTel}
+		WHERE member_code = #{memberCode}
+	</update>
+	
+	<delete id="delete" parameterType="String">
+        DELETE from member WHERE member_code = #{memberCode}
+    </delete>	
+	
+	
+<!-- 	<insert id="insert" parameterType="MemberVO" useGeneratedKeys="true" keyProperty="id"> -->
+<!--         INSERT INTO member (id, name, password, register_number1, register_number2) -->
+<!--         VALUES -->
+<!--         (#{id}, #{name}, #{password}, #{register_number1}, #{register_number2}) -->
+<!--     </insert> -->
+    
+<!-- 	<update id="update" parameterType="MemberVO"> -->
+<!-- 		UPDATE member SET password = #{password}, name = #{name}, -->
+<!-- 			register_number1 = #{register_number1}, register_number2 = #{register_number2}, -->
+<!-- 			mileage = #{mileage} -->
+<!-- 		WHERE id = #{id} -->
+<!-- 	</update> -->
+		
+
+    
+</mapper>

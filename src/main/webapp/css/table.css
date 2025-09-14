@@ -1,0 +1,99 @@
+<!-- CSS goes in the document HEAD or added to your external stylesheet -->
+
+<style type="text/css">
+
+table.gridtable {
+	font-family: verdana,arial,sans-serif;
+	font-size:11px;
+	color:#333333;
+	border:1px;
+	border-collapse: collapse;
+/* 	border-width: 1px; */
+	border-color: #666666;
+
+}
+table.gridtable th {
+/* 	border-width: 1px; */
+	padding: 8px;
+	border:1px;
+	border-style: solid;
+	border-color: #666666;
+	background-color: #dedede;
+	border-collapse: collapse;
+}
+
+/* table.gridtable td { */
+/* 	border-width: 1px; */
+/* 	padding: 8px; */
+/* 	border-style: solid; */
+/* 	border-color: #666666; */
+/* 	background-color: #ffffff; */
+/* } */
+
+
+
+
+<!-- CSS goes in the document HEAD or added to your external stylesheet -->
+table.imagetable {
+	font-family: verdana,arial,sans-serif;
+	font-size:11px;
+	color:#333333;
+	border-width: 1px;
+	border-color: #999999;
+	border-collapse: collapse;
+}
+table.imagetable th {
+	background:#b5cfd2 url('cell-blue.jpg');
+	border-width: 1px;
+	padding: 8px;
+	border-style: solid;
+	border-color: #999999;
+}
+table.imagetable td {
+	background:#dcddc0 url('cell-grey.jpg');
+	border-width: 1px;
+	padding: 8px;
+	border-style: solid;
+	border-color: #999999;
+}
+
+
+.table8_12 table {
+	width:100%;
+	margin:15px 0
+}
+.table8_12 th {
+	background-color:#b4b4b4;
+	background:-o-linear-gradient(90deg, #b4b4b4, #d4d4d4);
+	background:-moz-linear-gradient( center top, #b4b4b4 5%, #d4d4d4 100% );
+	background:-webkit-gradient( linear, left top, left bottom, color-stop(0.05, #b4b4b4), color-stop(1, #d4d4d4) );
+	filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#b4b4b4', endColorstr='#d4d4d4');
+	color:#FFFFFF
+}
+.table8_12,.table8_12 th,.table8_12 td
+{
+	font-size:0.95em;
+	text-align:center;
+	padding:4px;
+	border:1px solid #efefef;
+	border-collapse:collapse
+}
+.table8_12 tr:nth-child(odd){
+	background-color:#e6e6e6;
+	background:-o-linear-gradient(90deg, #e6e6e6, #fafafa);
+	background:-moz-linear-gradient( center top, #e6e6e6 5%, #fafafa 100% );
+	background:-webkit-gradient( linear, left top, left bottom, color-stop(0.05, #e6e6e6), color-stop(1, #fafafa) );
+	filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#e6e6e6', endColorstr='#fafafa');
+}
+.table8_12 tr:nth-child(even){
+	background-color:#fdfdfd;
+}
+
+
+
+
+
+
+
+
+</style>

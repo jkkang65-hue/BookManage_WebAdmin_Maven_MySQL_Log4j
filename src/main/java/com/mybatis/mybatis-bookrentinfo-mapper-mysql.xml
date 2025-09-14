@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+	
+<mapper namespace="BookRentInfoDAO">
+
+	<resultMap id="resultBookRentInfo" type="BookRentInfoVO">
+		<result property="memberCode" column="member_code" />
+		<result property="bookCode" column="book_code" />
+		<result property="lendingDate" column="lending_date" />
+		<result property="returnDate" column="return_date" />
+		
+	</resultMap>
+
+<!-- 	<insert id="insert" parameterType="hashmap" useGeneratedKeys="true" keyProperty="id"> -->
+<!-- 	<insert id="insert" parameterType="hashmap"> -->
+<!--         INSERT INTO receiptspayments (member_code, book_code, lending_date) -->
+<!--         VALUES -->
+<!--         (#{memberCode}, #{bookCode}, curdate() ) -->
+<!--     </insert> -->
+
+	<select id="checkIsMemberCodeDeletable" parameterType="String" resultType="int">
+		SELECT count(*)
+		FROM receiptspayments
+		WHERE member_code = #{memberCode}
+		AND return_date is NULL
+	</select>
+	
+	<select id="checkIsBookCodeDeletable" parameterType="String" resultType="int">
+		SELECT count(*)
+		FROM receiptspayments
+		WHERE book_code = #{bookCode}
+		AND return_date is NULL
+	</select>	
+
+	<insert id="insert" parameterType="hashmap">
+        INSERT INTO receiptspayments (member_code, book_code, lending_date)
+        VALUES
+        (#{memberCode}, #{bookCode}, #{checkOutDate})
+    </insert>
+    	
+	<update id="updateReturnDate" parameterType="hashmap">	
+		UPDATE receiptspayments SET
+			return_date = #{checkInDate}
+		WHERE book_code = #{bookCode}
+		AND return_date is NULL
+	</update>
+
+
+	
+	
+	
+<!-- 	<select id="selectMemberById" parameterType="String" resultMap="result"> -->
+<!-- 		SELECT * FROM member WHERE id = #{id} -->
+<!-- 	</select> -->
+	
+<!-- 	<select id="selectMemberByRegisterNumber" parameterType="hashmap" resultMap="result"> -->
+<!-- 		SELECT * FROM member -->
+<!-- 		WHERE register_number1 = #{register_number1} -->
+<!-- 		AND register_number2 = #{register_number2}		 -->
+<!-- 	</select> -->
+	
+<!-- 	<insert id="insert" parameterType="MemberVO" useGeneratedKeys="true" keyProperty="id"> -->
+<!--         INSERT INTO member (id, name, password, register_number1, register_number2) -->
+<!--         VALUES -->
+<!--         (#{id}, #{name}, #{password}, #{register_number1}, #{register_number2}) -->
+<!--     </insert> -->
+    
+<!-- 	<update id="update" parameterType="MemberVO"> -->
+<!-- 		UPDATE member SET password = #{password}, name = #{name}, -->
+<!-- 			register_number1 = #{register_number1}, register_number2 = #{register_number2}, -->
+<!-- 			mileage = #{mileage} -->
+<!-- 		WHERE id = #{id} -->
+<!-- 	</update> -->
+		
+<!-- 	<delete id="delete" parameterType="String"> -->
+<!--         DELETE from member WHERE id = #{id} -->
+<!--     </delete> -->
+    
+</mapper>

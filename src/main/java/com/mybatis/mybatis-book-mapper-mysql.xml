@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+	
+<mapper namespace="BookDAO">
+
+	<resultMap id="resultBook" type="BookVO">
+		<result property="bookCode" column="book_code" />
+		<result property="bookName" column="book_name" />
+		<result property="bookAuthor" column="book_author" />
+		<result property="bookMade" column="book_made" />
+		<result property="bookPrice" column="book_price" />
+		<result property="bookLendingPossible" column="book_lending_possible" />
+		<result property="bookLendingCount" column="book_lending_count" />		
+	</resultMap>
+	
+	<resultMap id="resultReturnView" type="ReturnViewVO">
+		<result property="bookCode" column="book_code" />
+		<result property="bookName" column="book_name" />
+		<result property="memberCode" column="member_code" />
+		<result property="memberName" column="member_name" />
+		<result property="lendingDate" column="lending_date" />
+	</resultMap>
+	
+	<select id="selectAllBook" parameterType="hashmap" resultMap="resultBook">
+		SELECT SQL_CALC_FOUND_ROWS
+		 		book_code,
+				book_name,
+				book_author,
+				book_made,
+				book_price
+		FROM book
+		LIMIT #{offset}, #{noOfRecords}
+	</select>
+
+	<select id="selectTotalRecords" resultType="int">
+		SELECT FOUND_ROWS();
+	</select>
+	
+	<select id="selectAllLendingPossibleBook" parameterType="hashmap" resultMap="resultBook">
+		SELECT SQL_CALC_FOUND_ROWS
+				book_code,
+				book_name,
+				book_author,
+				book_made,
+				book_price,
+				book_lending_count
+		FROM book
+		WHERE book_lending_possible is true
+		LIMIT #{offset}, #{noOfRecords}		
+	</select>
+	
+	<select id="selectAllLendingImpossibleBook" parameterType="hashmap" resultType="map">
+		SELECT SQL_CALC_FOUND_ROWS *
+		FROM return_view
+		LIMIT #{offset}, #{noOfRecords}
+	</select>
+	
+<!-- 	<select id="selectLendingImpossibleBookByBookCode" parameterType="String" resultType="com.vo.ReturnViewVO"> -->
+	<select id="selectLendingImpossibleBookByBookCode" parameterType="String" resultMap="resultReturnView">
+		SELECT *
+		FROM return_view
+		WHERE book_code = #{bookCode}
+	</select>	
+	
+	<select id="selectBookByBookCode" parameterType="String" resultMap="resultBook">
+		SELECT * FROM book WHERE book_code = #{bookCode}
+	</select>
+	
+	<select id="selectAllStatisticsByBook" parameterType="hashmap" resultType="map">
+		SELECT SQL_CALC_FOUND_ROWS *
+		FROM statistics_by_book_view
+		LIMIT #{offset}, #{noOfRecords}
+	</select>		
+	
+	<select id="checkIsBookCode" parameterType="String" resultType="int">
+		SELECT count(*)
+		FROM book
+		WHERE book_code = #{bookCode}
+	</select>
+	
+	<insert id="insert" parameterType="BookVO" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO book (book_code, book_name, book_author, book_made, book_price, book_lending_possible, book_lending_count)
+        VALUES
+        (#{bookCode}, #{bookName}, #{bookAuthor}, #{bookMade}, #{bookPrice}, 1, 0)
+    </insert>
+    
+	<update id="update" parameterType="BookVO">
+		UPDATE book SET
+			book_name = #{bookName},
+			book_author = #{bookAuthor},
+			book_made = #{bookMade},
+			book_price = #{bookPrice}			
+		WHERE book_code = #{bookCode}
+	</update>
+	
+	<update id="updateBookLendingPossible" parameterType="hashmap">	
+		UPDATE book SET
+			book_lending_possible = #{trueFalse}		
+		WHERE book_code = #{bookCode}
+	</update>
+	
+	<update id="updateBookLendingCountPlus" parameterType="String">	
+		UPDATE book SET
+			book_lending_count = book_lending_count + 1
+		WHERE book_code = #{bookCode}
+	</update>
+
+	<delete id="delete" parameterType="String">
+        DELETE from book WHERE book_code = #{bookCode}
+    </delete>
+    
+    		
+<!-- 	<delete id="delete" parameterType="String"> -->
+<!--         DELETE from member WHERE id = #{id} -->
+<!--     </delete> -->
+    
+</mapper>

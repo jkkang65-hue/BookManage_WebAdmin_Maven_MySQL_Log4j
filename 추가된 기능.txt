@@ -1,0 +1,17 @@
+@ 2016-08-03
+ member_list에 삭제버튼 추가
+ book_list에 삭제버튼 추가
+ 
+@ 2016-08-09
+ memberLending -> memberLendingCount로 변경
+ insert, update에 email 추가
+ 
+@ 2016-08-11
+ "도서대출 통계 - 도서별" View 구현
+ 도서별 통계 메뉴 완료
+ 
+@ 2016-08-22
+ paging 버그 수정
+  
+@ 2018-08-31
+ *.sql, *.exerd 파일을 src/main/resources/db 로 옮김
